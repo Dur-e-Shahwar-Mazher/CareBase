@@ -1,0 +1,2133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareBase | National Healthcare & Hospital Management System</title>
+  <style>
+    :root {
+      --navy: #142b4a;
+      --navy-hover: #1e3b63;
+      --blue: #2563eb;
+      --teal: #0d9488;
+      --bg: #f8fafc;
+      --white: #ffffff;
+      --ink: #0f172a;
+      --slate: #475569;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --red: #b91c1c;
+      --red-bg: #fef2f2;
+      --green: #15803d;
+      --green-bg: #f0fdf4;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --blue-bg: #eff6ff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+    }
+
+    /* Layout Shell */
+    .shell {
+      display: grid;
+      grid-template-columns: 235px 1fr;
+      min-height: 100vh;
+    }
+
+    aside {
+      background: var(--navy);
+      color: #f8fafc;
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid #0f213a;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 10px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 16px;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--teal);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: #94a3b8;
+      display: block;
+      margin-top: 1px;
+    }
+
+    .role-box {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 11px;
+      margin-bottom: 18px;
+    }
+
+    .role-box label {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    .role-box select {
+      width: 100%;
+      border: 0;
+      border-radius: 7px;
+      padding: 8px 10px;
+      background: #ffffff;
+      color: var(--navy);
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .nav-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      padding: 4px 10px 8px;
+    }
+
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      flex: 1;
+    }
+
+    .nav button {
+      width: 100%;
+      text-align: left;
+      border: 0;
+      background: transparent;
+      color: #cbd5e1;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .nav button:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+    }
+
+    .nav button.active {
+      background: var(--blue);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .sidebar-foot {
+      margin-top: 20px;
+      padding: 12px 10px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 11.5px;
+      color: #94a3b8;
+    }
+
+    /* Main Workspace */
+    main {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      height: 64px;
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      gap: 16px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .crumb-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .crumb-sep {
+      color: var(--muted);
+    }
+
+    .crumb-fac {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .user-badge {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--slate);
+    }
+
+    .content {
+      padding: 28px;
+      max-width: 1380px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .page-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 13.5px;
+      margin-top: 3px;
+    }
+
+    /* KPI Cards */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .card, .panel {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .card-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .metric {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 6px 0 4px;
+      letter-spacing: -0.02em;
+    }
+
+    .card-foot {
+      font-size: 12px;
+      color: var(--slate);
+    }
+
+    /* Panels & Grids */
+    .panel {
+      margin-bottom: 20px;
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    h2 {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    /* Buttons & Inputs */
+    .btn {
+      border: 1px solid transparent;
+      background: var(--blue);
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 0.15s;
+    }
+
+    .btn:hover {
+      background: #1d4ed8;
+    }
+
+    .btn.secondary {
+      background: var(--white);
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    .btn.secondary:hover {
+      background: var(--bg);
+    }
+
+    .btn.teal {
+      background: var(--teal);
+    }
+
+    .btn.teal:hover {
+      background: #0f766e;
+    }
+
+    .btn.sm {
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .toolbar input, .toolbar select,
+    .field input, .field select, .field textarea {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 11px;
+      background: var(--white);
+      color: var(--ink);
+      font-size: 13px;
+    }
+
+    .toolbar input:focus, .toolbar select:focus,
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--blue);
+    }
+
+    .toolbar input {
+      min-width: 220px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+    }
+
+    th {
+      background: var(--bg);
+      color: var(--slate);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: #fafcff;
+    }
+
+    /* Status Tags */
+    .tag {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 3px 9px;
+      background: var(--blue-bg);
+      color: var(--blue);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .tag.green {
+      background: var(--green-bg);
+      color: var(--green);
+    }
+
+    .tag.amber {
+      background: var(--amber-bg);
+      color: var(--amber);
+    }
+
+    .tag.red {
+      background: var(--red-bg);
+      color: var(--red);
+    }
+
+    /* Progress Bars for Overview */
+    .bar-row {
+      margin-bottom: 14px;
+    }
+
+    .bar-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 5px;
+    }
+
+    .bar-track {
+      height: 8px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--teal);
+      transition: width 0.3s ease;
+    }
+
+    .bar-fill.high {
+      background: var(--red);
+    }
+
+    .bar-fill.med {
+      background: var(--amber);
+    }
+
+    /* Bed Grid */
+    .bed-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .bed-card {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px;
+      background: var(--white);
+    }
+
+    .bed-card.occupied {
+      border-left: 4px solid var(--red);
+    }
+
+    .bed-card.available {
+      border-left: 4px solid var(--teal);
+    }
+
+    /* Explorer Split */
+    .explorer-grid {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .table-list {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      max-height: 540px;
+      overflow-y: auto;
+    }
+
+    .table-list button {
+      width: 100%;
+      text-align: left;
+      padding: 10px 14px;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      background: transparent;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      color: var(--slate);
+    }
+
+    .table-list button:last-child {
+      border-bottom: 0;
+    }
+
+    .table-list button:hover {
+      background: var(--bg);
+    }
+
+    .table-list button.active {
+      background: var(--blue-bg);
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    /* Toast Banner */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--navy);
+      color: #ffffff;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.2);
+      z-index: 50;
+      display: none;
+      max-width: 380px;
+    }
+
+    .toast.error {
+      background: var(--red);
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 40;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .dialog {
+      background: var(--white);
+      border-radius: 14px;
+      width: min(560px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.18);
+    }
+
+    .dialog-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--slate);
+    }
+
+    .field textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .dialog-foot {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 10px 14px;
+      font-size: 13px;
+    }
+
+    .detail-key {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .detail-val {
+      color: var(--ink);
+    }
+
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--slate);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 960px) {
+      .shell { grid-template-columns: 1fr; }
+      aside { padding: 14px; }
+      .nav { flex-direction: row; flex-wrap: wrap; }
+      .nav button { width: auto; }
+      .cards { grid-template-columns: repeat(2, 1fr); }
+      .grid-2, .explorer-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .cards, .form-grid { grid-template-columns: 1fr; }
+      .content { padding: 16px; }
+      .topbar { padding: 12px 16px; height: auto; flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="shell">
+  <!-- Left Sidebar -->
+  <aside>
+    <div class="brand">
+      <div class="brand-mark">+</div>
+      <div>
+        <div class="brand-text">CareBase</div>
+        <span class="brand-sub">National Health Registry</span>
+      </div>
+    </div>
+
+    <div class="role-box">
+      <label for="roleSelect">Demo Portal (No Authentication)</label>
+      <select id="roleSelect" onchange="switchRole(this.value)"></select>
+    </div>
+
+    <div class="nav-label">Navigation</div>
+    <nav class="nav" id="navMenu"></nav>
+
+    <div class="sidebar-foot">
+      <div>Local SQL Server Demo</div>
+      <div style="margin-top:2px;">52 SQL Tables · Classroom Demo</div>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <main>
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="crumb-title" id="crumbTitle">Overview</span>
+        <span class="crumb-sep">/</span>
+        <span class="crumb-fac" id="crumbFacility">PIMS Islamabad · Central Registry</span>
+      </div>
+      <div class="topbar-right">
+        <span class="user-badge" id="userBadge">Nadia Farooq · System Admin</span>
+        <button class="btn secondary sm" onclick="openQuickSwitch()">Switch Demo Role</button><button class="btn secondary sm" onclick="refreshFromServer()">Refresh Data</button>
+      </div>
+    </header>
+
+    <section class="content" id="content"></section>
+  </main>
+</div>
+
+<!-- Modal Dialog -->
+<div class="modal" id="modal" onclick="if(event.target===this) closeModal()">
+  <div class="dialog">
+    <div class="dialog-head">
+      <h2 id="modalTitle">Details</h2>
+      <button class="btn secondary sm" onclick="closeModal()">Close</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- Toast Feedback -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================================================================
+// 1. SQL-BACKED VIEW STATE (LOADED BY THE API CLIENT)
+// ============================================================================
+let db = {};
+
+// All 52 Normalized Schema Tables grouped by the 11 Modules
+const SCHEMA_MODULES = [
+  { mod: 'M1 · Geography & Facilities (10)', tables: ['PROVINCE', 'DISTRICT', 'HEALTHCARE_FACILITY', 'HOSPITAL', 'TEACHING_HOSPITAL', 'CLINICAL_HOSPITAL', 'CLINIC_BHU', 'DEPARTMENT', 'WARD_UNIT', 'BED'] },
+  { mod: 'M2 · Staff & Duty Roster (9)', tables: ['MEDICAL_STAFF', 'DOCTOR', 'NURSE', 'LAB_TECHNICIAN', 'ALLIED_HEALTH_STAFF', 'PARAMEDIC_EMS', 'SPECIALIZATION', 'DOCTOR_SPECIALIZATION', 'STAFF_SHIFT_ROSTER'] },
+  { mod: 'M3 · Patient & Privacy (4)', tables: ['PATIENT', 'PATIENT_CONSENT', 'SYSTEM_USER', 'HIPAA_AUDIT_LOG'] },
+  { mod: 'M4 · OPD, IPD & Visits (5)', tables: ['PATIENT_VISIT', 'OPD_VISIT', 'IPD_ADMISSION', 'APPOINTMENT', 'CONSULTATION'] },
+  { mod: 'M5 · ICD-11 Surveillance (3)', tables: ['ICD11_DISEASE', 'DIAGNOSIS', 'OUTBREAK_ALERT'] },
+  { mod: 'M6 · Surgery & OTs (3)', tables: ['OPERATION_THEATER', 'SURGERY', 'SURGICAL_TEAM'] },
+  { mod: 'M7 · Labs & Radiology (2)', tables: ['LAB_TEST_CATALOG', 'LAB_ORDER'] },
+  { mod: 'M8 · Pharmacy & Stock (4)', tables: ['MEDICATION', 'PRESCRIPTION', 'PRESCRIPTION_ITEM', 'FACILITY_PHARMACY_STOCK'] },
+  { mod: 'M9 · EMS & Transfers (3)', tables: ['AMBULANCE', 'EMERGENCY_DISPATCH', 'PATIENT_TRANSFER'] },
+  { mod: 'M10 · Blood, EPI & Billing (4)', tables: ['BLOOD_BANK_STOCK', 'VACCINATION_RECORD', 'INSURANCE_POLICY', 'BILLING_INVOICE'] },
+  { mod: 'M11 · Medical Education (5)', tables: ['MEDICAL_UNIVERSITY', 'MEDICAL_TRAINEE', 'CLINICAL_ROTATION', 'TEACHING_ROUND_SESSION', 'TRAINEE_SESSION_LOG'] }
+];
+
+// ============================================================================
+// 2. ROLE DEFINITIONS (CONCISE, CLEAN 5-6 ITEMS PER ROLE)
+// ============================================================================
+const ROLES = {
+  'System Admin': {
+    user: 'Nadia Farooq',
+    facility: 'PIMS Islamabad · Central Registry',
+    nav: ['Overview', 'Wards & Beds', 'Patients & Privacy', 'Staff Directory', 'Transfers & Blood Bank', '52-Table Schema']
+  },
+  'Doctor': {
+    user: 'Dr. Tariq Mahmood',
+    facility: 'PIMS Islamabad · Infectious Diseases',
+    nav: ['Clinical Dashboard', 'Consultations & Diagnosis', 'Wards & Beds', 'Lab Orders & Rx', 'Referrals & Transfers']
+  },
+  'Nurse': {
+    user: 'Saima Anwar, RN',
+    facility: 'PIMS Islamabad · Isolation Ward A',
+    nav: ['Ward Board', 'Assigned Patients', 'Vitals & Care Notes', 'Medication Schedule']
+  },
+  'Patient': {
+    user: 'Bilal Ahmed (MR-2026-0001)',
+    facility: 'Patient Self-Service Portal',
+    nav: ['My Health Summary', 'Appointments', 'Lab Results & Rx', 'Sehat Card & Billing', 'Privacy & Consent']
+  },
+  'Clerk / Reception': {
+    user: 'Imran Khalid',
+    facility: 'PIMS Islamabad · Admissions Desk',
+    nav: ['Patient Registration', 'Appointments', 'Bed Assignments', 'Billing & Sehat Card']
+  },
+  'District Health Officer': {
+    user: 'Dr. Salman Qureshi',
+    facility: 'Islamabad District Health Office',
+    nav: ['District Surveillance', 'Facility Bed Capacity', 'Blood Stock Alerts', 'Audit Trail']
+  },
+  'Paramedic / EMS': {
+    user: 'Waqas Abbasi',
+    facility: 'Rescue 1122 · ALS Unit RWP-09',
+    nav: ['Dispatch & Transfers', 'Receiving Hospitals', 'Emergency Patient Lookup']
+  },
+  'Lab Technician': {
+    user: 'Farhan Javed',
+    facility: 'PIMS Pathology & Hematology Lab',
+    nav: ['Lab Worklist', 'Published Results', 'Test Reference Catalog']
+  },
+  'Medical Trainee': {
+    user: 'Dr. Zainab Riaz',
+    facility: 'SZABMU · PIMS Clinical Rotation',
+    nav: ['My Rotation', 'Teaching Rounds', 'Patient Case Log']
+  }
+};
+
+let currentRole = 'System Admin';
+let currentPage = 'Overview';
+let activeDoctorName = 'Dr. Tariq Mahmood';
+let maskSensitive = true;
+let selectedSchemaMod = 'ALL';
+let selectedSchemaTable = 'PATIENT';
+
+const $ = id => document.getElementById(id);
+
+function esc(str) {
+  return String(str ?? '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
+
+function showToast(msg, isError = false) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (isError ? ' error' : '');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove('show'), 3600);
+}
+
+function go(pageName) {
+  currentPage = pageName;
+  render();
+}
+
+// ============================================================================
+// 3. MAIN RENDER CONTROLLER
+// ============================================================================
+function renderBase() {
+  const cfg = ROLES[currentRole];
+  $('roleSelect').innerHTML = Object.keys(ROLES).map(r => `<option value="${esc(r)}" ${r === currentRole ? 'selected' : ''}>${esc(r)}</option>`).join('');
+  $('navMenu').innerHTML = cfg.nav.map(p => `<button class="${p === currentPage ? 'active' : ''}" onclick="go('${esc(p)}')">${esc(p)}</button>`).join('');
+
+  const displayUser = currentRole === 'Doctor' ? activeDoctorName : cfg.user;
+  $('crumbTitle').textContent = currentPage;
+  $('crumbFacility').textContent = cfg.facility;
+  $('userBadge').textContent = `${displayUser} · ${currentRole}`;
+
+  const content = $('content');
+
+  // Route to dedicated clean views
+  if (currentPage === 'Overview') return renderAdminOverview(content);
+  if (currentPage === 'Wards & Beds' || currentPage === 'Ward Board' || currentPage === 'Bed Assignments' || currentPage === 'Facility Bed Capacity') return renderWardsView(content);
+  if (currentPage === 'Patients & Privacy' || currentPage === 'Assigned Patients' || currentPage === 'Patient Registration' || currentPage === 'Emergency Patient Lookup') return renderPatientsView(content);
+  if (currentPage === 'Staff Directory') return renderStaffView(content);
+  if (currentPage === 'Transfers & Blood Bank' || currentPage === 'Referrals & Transfers' || currentPage === 'Dispatch & Transfers' || currentPage === 'Blood Stock Alerts') return renderTransfersAndBloodView(content);
+  if (currentPage === '52-Table Schema') return renderSchemaExplorer(content);
+
+  // Doctor & Nurse views
+  if (currentPage === 'Clinical Dashboard') return renderDoctorDashboard(content);
+  if (currentPage === 'Consultations & Diagnosis' || currentPage === 'Vitals & Care Notes') return renderConsultationsView(content);
+  if (currentPage === 'Lab Orders & Rx' || currentPage === 'Medication Schedule') return renderLabsAndRxView(content);
+
+  // Dedicated Lab Technician views
+  if (currentPage === 'Lab Worklist') return renderLabWorklistView(content);
+  if (currentPage === 'Published Results') return renderPublishedLabResultsView(content);
+  if (currentPage === 'Test Reference Catalog') return renderLabCatalogView(content);
+
+  // Patient views
+  if (currentPage === 'My Health Summary') return renderPatientSummary(content);
+  if (currentPage === 'Appointments') return renderAppointmentsView(content);
+  if (currentPage === 'Lab Results & Rx') return renderPatientLabsRx(content);
+  if (currentPage === 'Sehat Card & Billing' || currentPage === 'Billing & Sehat Card') return renderBillingView(content);
+  if (currentPage === 'Privacy & Consent') return renderConsentView(content);
+
+  // District Health Officer / EMS / Trainee views
+  if (currentPage === 'District Surveillance') return renderOutbreaksView(content);
+  if (currentPage === 'Audit Trail') return renderAuditView(content);
+  if (currentPage === 'Receiving Hospitals') return renderFacilitiesView(content);
+  if (currentPage === 'My Rotation') return renderTraineeRotationView(content);
+  if (currentPage === 'Teaching Rounds') return renderTeachingRoundsView(content);
+  if (currentPage === 'Patient Case Log') return renderTraineeCaseLogView(content);
+
+  renderAdminOverview(content);
+}
+
+// ============================================================================
+// 4. VIEW RENDERERS
+// ============================================================================
+function renderAdminOverview(el) {
+  const totalBeds = db.beds.length;
+  const occBeds = db.beds.filter(b => b.status === 'Occupied').length;
+  const occPct = totalBeds ? Math.round((occBeds / totalBeds) * 100) : 0;
+  const totalBlood = db.bloodBank.reduce((sum, b) => sum + b.units, 0);
+  const lowBlood = db.bloodBank.filter(b => b.units < 10).length;
+
+  el.innerHTML = `
+    <div class="page-head">
+      <div>
+        <h1>National Healthcare Overview</h1>
+        <p class="sub">Database-backed bed occupancy, contagious disease alerts, and blood bank status across linked facilities</p>
+      </div>
+      <div class="toolbar">
+        <button class="btn teal" onclick="openAdmitModal()">+ Admit Patient</button>
+        <button class="btn secondary" onclick="openTransferModal()">Initiate Transfer</button>
+      </div>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-label">Ward Bed Occupancy</div>
+        <div class="metric">${occPct}%</div>
+        <div class="card-foot">${occBeds} of ${totalBeds} monitored beds occupied</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Registered Patients</div>
+        <div class="metric">${db.patients.length}</div>
+        <div class="card-foot">Registered demo patient records</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Active Outbreak Alerts</div>
+        <div class="metric">${db.outbreaks.length}</div>
+        <div class="card-foot">Islamabad, Rawalpindi & Peshawar</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Blood Bank Inventory</div>
+        <div class="metric">${totalBlood} units</div>
+        <div class="card-foot">${lowBlood} component(s) below 10-unit threshold</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Hospital Ward Occupancy</h2>
+          <button class="btn secondary sm" onclick="go('Wards & Beds')">Manage Beds</button>
+        </div>
+        ${db.facilities.slice(0, 4).map(f => {
+          const fBeds = db.beds.filter(b => b.facilityId === f.id);
+          const fOcc = fBeds.filter(b => b.status === 'Occupied').length;
+          const pct = fBeds.length ? Math.round((fOcc / fBeds.length) * 100) : 0;
+          return `
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span><strong>${esc(f.name)}</strong> (${esc(f.district)})</span>
+                <span class="mono">${fOcc}/${fBeds.length} beds (${pct}%)</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill ${pct >= 75 ? 'high' : pct >= 50 ? 'med' : ''}" style="width:${pct}%"></div></div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Recent Activity Log</h2>
+          <span class="tag green">Write Audit Active</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>User</th><th>Action</th><th>Record</th><th>Time</th></tr></thead>
+            <tbody>
+              ${db.auditLog.slice(0, 5).map(l => `
+                <tr>
+                  <td><strong>${esc(l.user)}</strong></td>
+                  <td><span class="tag">${esc(l.action)}</span></td>
+                  <td>${esc(l.target)}</td>
+                  <td style="color:var(--muted)">${esc(l.time)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderWardsView(el) {
+  const canEdit = ['System Admin', 'Doctor', 'Nurse', 'Clerk / Reception'].includes(currentRole);
+  el.innerHTML = `
+    <div class="page-head">
+      <div>
+        <h1>${esc(currentPage)}</h1>
+        <p class="sub">Database-backed bed status across Isolation, CCU, ICU, and General wards</p>
+      </div>
+      ${canEdit ? `<button class="btn teal" onclick="openAdmitModal()">+ Admit Patient to Bed</button>` : ''}
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Hospital Ward Bed Matrix</h2>
+        <div class="toolbar">
+          <select id="bedFilter" onchange="filterBeds()">
+            <option value="ALL">All Ward Units</option>
+            <option value="Available">Available Only</option>
+            <option value="Occupied">Occupied Only</option>
+          </select>
+        </div>
+      </div>
+      <div class="bed-grid" id="bedGrid">
+        ${db.beds.map(b => renderBedCard(b, canEdit)).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function renderBedCard(b, canEdit) {
+  canEdit = canEdit && (currentRole === 'System Admin' || b.facilityId === db.currentUser.facility_id);
+  const occ = b.status === 'Occupied';
+  const pat = occ ? db.patients.find(p => p.id === b.patientId) : null;
+  return `
+    <div class="bed-card ${occ ? 'occupied' : 'available'}" data-status="${b.status}">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <strong class="mono" style="font-size:14px;">${esc(b.bedNo)}</strong>
+        <span class="tag ${occ ? 'red' : 'green'}">${esc(b.status)}</span>
+      </div>
+      <div style="font-weight:600;font-size:13px;">${esc(b.facility)}</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">${esc(b.ward)} (${esc(b.unitType)}) · O₂: ${b.oxygen}</div>
+      <div style="font-size:12.5px;margin-bottom:${occ && canEdit ? '10px' : '0'};">
+        ${occ ? `Patient: <strong>${esc(pat ? pat.name : 'Admitted')}</strong>` : '<span style="color:var(--muted)">Ready for admission</span>'}
+      </div>
+      ${occ && canEdit ? `<button class="btn secondary sm" style="width:100%" onclick="dischargeBed(${b.id})">Discharge Patient</button>` : ''}
+    </div>
+  `;
+}
+
+function filterBeds() {
+  const val = $('bedFilter').value;
+  document.querySelectorAll('#bedGrid .bed-card').forEach(card => {
+    card.style.display = (val === 'ALL' || card.dataset.status === val) ? '' : 'none';
+  });
+}
+
+function renderPatientsView(el) {
+  const canAdd = ['System Admin', 'Clerk / Reception', 'Doctor'].includes(currentRole);
+  el.innerHTML = `
+    <div class="page-head">
+      <div>
+        <h1>${esc(currentPage)}</h1>
+        <p class="sub">National patient master index with CNIC format validation and display masking</p>
+      </div>
+      <div class="toolbar">
+        <label class="toggle-pill">
+          <input type="checkbox" ${maskSensitive ? 'checked' : ''} onchange="maskSensitive=this.checked;render()" />
+          Mask CNIC & Phone
+        </label>
+        ${canAdd ? `<button class="btn" onclick="openPatientModal()">+ Register Patient</button>` : ''}
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Registered Patients (${db.patients.length})</h2>
+        <div class="toolbar">
+          <input id="searchBox" placeholder="Search name, MR number, or district..." oninput="filterTable()" />
+          <button class="btn secondary" onclick="exportTableCSV('dataTable', 'carebase-patients.csv')">Export CSV</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="dataTable">
+          <thead>
+            <tr><th>MR Number</th><th>Full Name</th><th>CNIC</th><th>Blood</th><th>District</th><th>Allergies</th><th>Action</th></tr>
+          </thead>
+          <tbody>
+            ${db.patients.map((p, i) => `
+              <tr>
+                <td class="mono">${esc(p.mrNo)}</td>
+                <td><strong>${maskSensitive ? esc(p.name.slice(0, 2) + '***') : esc(p.name)}</strong></td>
+                <td class="mono">${maskSensitive ? '*****-*******-*' : esc(p.cnic)}</td>
+                <td><span class="tag red">${esc(p.bloodGroup)}</span></td>
+                <td>${esc(p.district)}</td>
+                <td>${esc(p.allergies)}</td>
+                <td><button class="btn secondary sm" onclick="viewPatientDetails(${i})">View</button></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderStaffView(el) {
+  el.innerHTML = `
+    <div class="page-head">
+      <div>
+        <h1>Staff & Duty Roster</h1>
+        <p class="sub">Credentialed physicians, nurses, lab technologists, and Rescue 1122 paramedics</p>
+      </div>
+      <button class="btn" onclick="openStaffModal()">+ Add Staff Member</button>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Active Healthcare Personnel (${db.staff.length})</h2>
+        <div class="toolbar">
+          <input id="searchBox" placeholder="Filter by name, specialty, or hospital..." oninput="filterTable()" />
+          <button class="btn secondary" onclick="exportTableCSV('dataTable', 'carebase-staff.csv')">Export CSV</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="dataTable">
+          <thead>
+            <tr><th>Name</th><th>Role</th><th>Specialty / Unit</th><th>Hospital</th><th>License / Reg</th><th>Shift</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            ${db.staff.map(s => `
+              <tr>
+                <td><strong>${esc(s.name)}</strong></td>
+                <td><span class="tag">${esc(s.role)}</span></td>
+                <td>${esc(s.specialty)}</td>
+                <td>${esc(s.facility)}</td>
+                <td class="mono">${esc(s.license)}</td>
+                <td>${esc(s.shift)}</td>
+                <td><span class="tag ${s.status === 'On Duty' ? 'green' : 'amber'}">${esc(s.status)}</span></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderTransfersAndBloodView(el) {
+  el.innerHTML = `
+    <div class="page-head">
+      <div>
+        <h1>${esc(currentPage)}</h1>
+        <p class="sub">Inter-facility Rescue 1122 referrals and component-level blood bank stock</p>
+      </div>
+      <div class="toolbar">
+        <button class="btn teal" onclick="openTransferModal()">+ New Patient Transfer</button>
+        <button class="btn secondary" onclick="openBloodModal()">Issue Blood Units</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Inter-Hospital Transfers</h2>
+        <button class="btn secondary sm" onclick="exportTableCSV('xferTable', 'carebase-transfers.csv')">Export CSV</button>
+      </div>
+      <div class="table-wrap">
+        <table id="xferTable">
+          <thead><tr><th>Transfer ID</th><th>Patient</th><th>Origin Hospital</th><th>Destination Hospital</th><th>Ambulance</th><th>Status</th></tr></thead>
+          <tbody>
+            ${db.transfers.map(t => `
+              <tr>
+                <td class="mono">${esc(t.id)}</td>
+                <td><strong>${esc(t.patient)}</strong></td>
+                <td>${esc(t.from)}</td>
+                <td>${esc(t.to)}</td>
+                <td class="mono">${esc(t.ambulance)}</td>
+                <td><span class="tag ${t.status === 'Completed' ? 'green' : 'amber'}">${esc(t.status)}</span></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Hospital Blood Bank Stock</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Hospital</th><th>Blood Group</th><th>Component</th><th>Units Available</th><th>Last Updated</th><th>Action</th></tr></thead>
+          <tbody>
+            ${db.bloodBank.map((b, i) => `
+              <tr>
+                <td><strong>${esc(b.facility)}</strong></td>
+                <td><span class="tag red">${esc(b.group)}</span></td>
+                <td>${esc(b.component)}</td>
+                <td><span class="tag ${b.units < 10 ? 'amber' : 'green'}">${b.units} units</span></td>
+                <td style="color:var(--muted)">${esc(b.updated)}</td>
+                <td><button class="btn secondary sm" onclick="quickIssueBlood(${i})">Issue 2 Units</button></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderDoctorDashboard(el) {
+  const doctors = db.staff.filter(s => s.role === 'Doctor');
+  el.innerHTML = `
+    <div class="page-head">
+      <div>
+        <h1>Clinical Workspace</h1>
+        <p class="sub">Active inpatient admissions, outpatient consultations, and urgent diagnostics</p>
+      </div>
+      <div class="toolbar">
+        <select onchange="switchDoctor(this.value)">
+          ${doctors.map(d => `<option value="${d.id}" ${d.id === db.currentUser.staff_id ? 'selected' : ''}>${esc(d.name)} (${esc(d.specialty)})</option>`).join('')}
+        </select>
+        <button class="btn teal" onclick="openConsultationModal()">+ New Consultation</button>
+      </div>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-label">Active Consultations</div>
+        <div class="metric">${db.consultations.length}</div>
+        <div class="card-foot">Documented with ICD-11 codes</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Occupied Ward Beds</div>
+        <div class="metric">${db.beds.filter(b => b.status === 'Occupied').length}</div>
+        <div class="card-foot">Across ICU, CCU & Isolation</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Pending Lab Orders</div>
+        <div class="metric">${db.labOrders.filter(l => l.status === 'Pending').length}</div>
+        <div class="card-foot">Awaiting pathology verification</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Active Prescriptions</div>
+        <div class="metric">${db.prescriptions.filter(r => r.status === 'Active').length}</div>
+        <div class="card-foot">Linked to hospital pharmacy</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Recent Patient Consultations</h2>
+        <button class="btn secondary sm" onclick="go('Consultations & Diagnosis')">View All</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Patient</th><th>Vitals</th><th>ICD-11 Diagnosis</th><th>Severity</th><th>Doctor</th></tr></thead>
+          <tbody>
+            ${db.consultations.map(c => `
+              <tr>
+                <td class="mono">${esc(c.id)}</td>
+                <td><strong>${esc(c.patient)}</strong></td>
+                <td class="mono">${esc(c.bp)} · ${esc(c.temp)}</td>
+                <td>${esc(c.icd11)}</td>
+                <td><span class="tag ${c.severity === 'Critical' ? 'red' : 'amber'}">${esc(c.severity)}</span></td>
+                <td>${esc(c.doctor)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderConsultationsBase(el) {
+  el.innerHTML = `
+    <div class="page-head">
+      <div>
+        <h1>${esc(currentPage)}</h1>
+        <p class="sub">Clinical encounters, recorded vitals, and WHO ICD-11 diagnoses</p>
+      </div>
+      <button class="btn teal" onclick="openConsultationModal()">+ Record Consultation</button>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Clinical Records (${db.consultations.length})</h2>
+        <div class="toolbar">
+          <input id="searchBox" placeholder="Search patient or ICD-11 diagnosis..." oninput="filterTable()" />
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="dataTable">
+          <thead><tr><th>ID</th><th>Patient</th><th>Vitals</th><th>ICD-11 Diagnosis</th><th>Severity</th><th>Clinical Notes</th><th>Date</th></tr></thead>
+          <tbody>
+            ${db.consultations.map(c => `
+              <tr>
+                <td class="mono">${esc(c.id)}</td>
+                <td><strong>${esc(c.patient)}</strong></td>
+                <td class="mono">${esc(c.bp)} · ${esc(c.temp)}</td>
+                <td>${esc(c.icd11)}</td>
+                <td><span class="tag ${c.severity === 'Critical' ? 'red' : 'amber'}">${esc(c.severity)}</span></td>
+                <td>${esc(c.notes)}</td>
+                <td class="mono">${esc(c.date)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderLabsAndRxView(el) {
+  el.innerHTML = `
+    <div class="page-head">
+      <div>
+        <h1>${esc(currentPage)}</h1>
+        <p class="sub">Diagnostic laboratory orders, measured results, and active prescriptions</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Diagnostic Lab Orders</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Order ID</th><th>Patient</th><th>Diagnostic Test</th><th>Priority</th><th>Measured Result</th><th>Status</th></tr></thead>
+          <tbody>
+            ${db.labOrders.map(l => `
+              <tr>
+                <td class="mono">${esc(l.id)}</td>
+                <td><strong>${esc(l.patient)}</strong></td>
+                <td>${esc(l.test)}</td>
+                <td><span class="tag ${l.priority === 'Urgent' ? 'amber' : ''}">${esc(l.priority)}</span></td>
+                <td class="mono">${esc(l.result)}</td>
+                <td><span class="tag ${l.status === 'Completed' ? 'green' : 'amber'}">${esc(l.status)}</span></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Active Prescriptions</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Rx ID</th><th>Patient</th><th>Medication</th><th>Dosage Instructions</th><th>Prescribed By</th><th>Status</th></tr></thead>
+          <tbody>
+            ${db.prescriptions.map(rx => `
+              <tr>
+                <td class="mono">${esc(rx.id)}</td>
+                <td><strong>${esc(rx.patient)}</strong></td>
+                <td>${esc(rx.medication)}</td>
+                <td>${esc(rx.dosage)}</td>
+                <td>${esc(rx.doctor)}</td>
+                <td><span class="tag green">${esc(rx.status)}</span></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+// Dedicated Lab Technician Views
+function renderLabWorklistView(el) {
+  const pendingOrders = db.labOrders
+    .map((o, idx) => ({ ...o, originalIndex: idx }))
+    .filter(o => o.status === 'Pending');
+
+  el.innerHTML = `
+    <div class="page-head">
+      <div>
+        <h1>Pending Pathology Worklist</h1>
+        <p class="sub">Active specimen assays awaiting analytical processing and result verification</p>
+      </div>
+      <div class="toolbar">
+        <button class="btn secondary" onclick="go('Published Results')">Published Reports (${db.labOrders.filter(o => o.status === 'Completed').length})</button>
+        <button class="btn secondary" onclick="go('Test Reference Catalog')">Reference Catalog</button>
+      </div>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-label">Pending Specimens</div>
+        <div class="metric">${pendingOrders.length}</div>
+        <div class="card-foot">In active analytical queue</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Urgent / STAT Orders</div>
+        <div class="metric" style="color:var(--amber);">${pendingOrders.filter(o => o.priority === 'Urgent').length}</div>
+        <div class="card-foot">Use assay-specific catalog turnaround times</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Published Reports</div>
+        <div class="metric" style="color:var(--teal);">${db.labOrders.filter(o => o.status === 'Completed').length}</div>
+        <div class="card-foot">Signed off by ${esc(ROLES['Lab Technician'].user)}</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Catalog Assays</div>
+        <div class="metric">${db.labCatalog.length}</div>
+        <div class="card-foot">Standardized SOPs available</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Specimen Processing Queue (${pendingOrders.length})</h2>
+        <div class="toolbar">
+          <input id="searchBox" placeholder="Search order ID, patient, or specimen..." oninput="filterTable()" />
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="dataTable">
+          <thead><tr><th>Order ID</th><th>Code</th><th>Patient</th><th>Diagnostic Assay</th><th>Specimen Type</th><th>Ordering Physician</th><th>Priority</th><th>Action</th></tr></thead>
+          <tbody>
+            ${pendingOrders.length ? pendingOrders.map(l => `
+              <tr>
+                <td class="mono">${esc(l.id)}</td>
+                <td class="mono">${esc(l.testCode)}</td>
+                <td><strong>${esc(l.patient)}</strong></td>
+                <td>${esc(l.test)}</td>
+                <td>${esc(l.specimen)}</td>
+                <td>${esc(l.orderedBy)}</td>
+                <td><span class="tag ${l.priority === 'Urgent' ? 'red' : ''}">${esc(l.priority)}</span></td>
+                <td><button class="btn teal sm" onclick="openLabEntryModal(${l.originalIndex})">Enter & Publish</button></td>
+              </tr>
+            `).join('') : `
+              <tr><td colspan="8" style="text-align:center;color:var(--muted);padding:20px;">No pending specimens are visible in this facility worklist.</td></tr>
+            `}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderPublishedLabResultsView(el) {
+  const completedOrders = db.labOrders.filter(o => o.status === 'Completed');
+
+  el.innerHTML = `
+    <div class="page-head">
+      <div>
+        <h1>Published Laboratory Reports</h1>
+        <p class="sub">Verified pathology and clinical chemistry reports released to clinicians and patient portals</p>
+      </div>
+      <div class="toolbar">
+        <button class="btn secondary" onclick="exportTableCSV('dataTable', 'published-lab-reports.csv')">Export CSV</button>
+        <button class="btn teal" onclick="go('Lab Worklist')">Back to Worklist</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Verified Diagnostic Reports (${completedOrders.length})</h2>
+        <div class="toolbar">
+          <input id="searchBox" placeholder="Search patient, test name, or result..." oninput="filterTable()" />
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="dataTable">
+          <thead><tr><th>Order ID</th><th>Patient</th><th>Diagnostic Test</th><th>Measured Result</th><th>Reference Interval</th><th>Verified By</th><th>Published At</th></tr></thead>
+          <tbody>
+            ${completedOrders.map(l => `
+              <tr>
+                <td class="mono">${esc(l.id)}</td>
+                <td><strong>${esc(l.patient)}</strong></td>
+                <td>${esc(l.test)}</td>
+                <td class="mono"><strong>${esc(l.result)}</strong></td>
+                <td class="mono" style="color:var(--muted)">${esc(l.referenceRange)}</td>
+                <td>${esc(l.verifiedBy)}</td>
+                <td class="mono">${esc(l.publishedAt)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderLabCatalogView(el) {
+  el.innerHTML = `
+    <div class="page-head">
+      <div>
+        <h1>Test Reference Catalog (LAB_TEST_CATALOG)</h1>
+        <p class="sub">Standardized specimen requirements, analytical methods, reference intervals, and turnaround times</p>
+      </div>
+      <button class="btn secondary" onclick="exportTableCSV('dataTable', 'lab-test-catalog.csv')">Export Catalog CSV</button>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Demo Diagnostic Assays (${db.labCatalog.length})</h2>
+        <div class="toolbar">
+          <input id="searchBox" placeholder="Filter by test code, assay name, or department..." oninput="filterTable()" />
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="dataTable">
+          <thead><tr><th>Test Code</th><th>Assay Name</th><th>Department</th><th>Specimen</th><th>Analytical Method</th><th>Normal Reference Range</th><th>Standard TAT</th></tr></thead>
+          <tbody>
+            ${db.labCatalog.map(t => `
+              <tr>
+                <td class="mono"><strong>${esc(t.code)}</strong></td>
+                <td><strong>${esc(t.name)}</strong></td>
+                <td><span class="tag">${esc(t.department)}</span></td>
+                <td>${esc(t.specimen)}</td>
+                <td>${esc(t.method)}</td>
+                <td class="mono">${esc(t.normalRange)}</td>
+                <td class="mono">${esc(t.tat)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderPatientSummary(el) {
+  const me = db.patients[0];
+  el.innerHTML = `
+    <div class="page-head">
+      <div>
+        <h1>Welcome, ${esc(me.name)}</h1>
+        <p class="sub">Medical Record ${esc(me.mrNo)} · Registered in ${esc(me.district)}</p>
+      </div>
+      <button class="btn teal" onclick="openAppointmentModal()">+ Book Appointment</button>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-label">Blood Group</div>
+        <div class="metric" style="color:var(--red)">${esc(me.bloodGroup)}</div>
+        <div class="card-foot">Recorded in the local demo</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Recorded Allergies</div>
+        <div class="metric" style="font-size:21px;">${esc(me.allergies)}</div>
+        <div class="card-foot">Review allergies before prescribing</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Sehat Sahulat Balance</div>
+        <div class="metric" style="font-size:21px;color:var(--teal);">PKR ${me.cardBalance.toLocaleString()}</div>
+        <div class="card-foot mono">${esc(me.sehatCard)}</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Cross-Hospital Sharing</div>
+        <div class="metric" style="font-size:21px;">${me.consentShared ? 'Authorized' : 'Restricted'}</div>
+        <div class="card-foot">Manage in Privacy & Consent</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2>Upcoming Appointments</h2></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Hospital</th><th>Doctor</th><th>Date</th><th>Time Slot</th><th>Status</th></tr></thead>
+          <tbody>
+            ${db.appointments.filter(a => a.patientId === me.id).map(a => `
+              <tr>
+                <td class="mono">${esc(a.id)}</td>
+                <td><strong>${esc(a.facility)}</strong></td>
+                <td>${esc(a.doctor)}</td>
+                <td class="mono">${esc(a.date)}</td>
+                <td>${esc(a.slot)}</td>
+                <td><span class="tag green">${esc(a.status)}</span></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderAppointmentsView(el) {
+  el.innerHTML = `
+    <div class="page-head">
+      <div>
+        <h1>Appointments</h1>
+        <p class="sub">Schedule outpatient visits and review confirmed time slots</p>
+      </div>
+      <button class="btn teal" onclick="openAppointmentModal()">+ Book New Appointment</button>
+    </div>
+
+    <div class="panel">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Patient</th><th>Hospital</th><th>Doctor</th><th>Date</th><th>Slot</th><th>Status</th></tr></thead>
+          <tbody>
+            ${db.appointments.map(a => `
+              <tr>
+                <td class="mono">${esc(a.id)}</td>
+                <td><strong>${esc(a.patient)}</strong></td>
+                <td>${esc(a.facility)}</td>
+                <td>${esc(a.doctor)}</td>
+                <td class="mono">${esc(a.date)}</td>
+                <td>${esc(a.slot)}</td>
+                <td><span class="tag green">${esc(a.status)}</span></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderPatientLabsRx(el) {
+  renderLabsAndRxView(el);
+}
+
+function renderConsentView(el) {
+  const me = db.patients[0];
+  el.innerHTML = `
+    <div class="page-head">
+      <div>
+        <h1>Privacy & Data Sharing Consent</h1>
+        <p class="sub">Control whether partner hospitals can view your longitudinal medical history</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Authorized Hospital Access</h2>
+        <button class="btn ${me.consentShared ? 'secondary' : 'teal'}" onclick="meToggleConsent()">
+          ${me.consentShared ? 'Revoke Network Access' : 'Authorize Network Access'}
+        </button>
+      </div>
+      <p style="font-size:13.5px;color:var(--slate);">
+        Current Permission Status: <span class="tag ${me.consentShared ? 'green' : 'red'}">${me.consentShared ? 'Active · Consented Network Sharing' : 'Restricted Network Sharing'}</span>
+      </p>
+    </div>
+  `;
+}
+
+function renderOutbreaksView(el) {
+  el.innerHTML = `
+    <div class="page-head">
+      <div>
+        <h1>District Disease Surveillance (WHO ICD-11)</h1>
+        <p class="sub">Notifiable contagious disease clusters monitored by District Health Officers</p>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Alert ID</th><th>District</th><th>Province</th><th>ICD-11</th><th>Disease</th><th>Reported Cases</th><th>Alert Level</th></tr></thead>
+          <tbody>
+            ${db.outbreaks.map(o => `
+              <tr>
+                <td class="mono">${esc(o.id)}</td>
+                <td><strong>${esc(o.district)}</strong></td>
+                <td>${esc(o.province)}</td>
+                <td class="mono">${esc(o.icd11)}</td>
+                <td>${esc(o.disease)}</td>
+                <td><strong>${o.cases}</strong></td>
+                <td><span class="tag ${o.level === 'Outbreak' ? 'red' : 'amber'}">${esc(o.level)}</span></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderAuditView(el) {
+  el.innerHTML = `
+    <div class="page-head">
+      <div>
+        <h1>System & Privacy Audit Trail</h1>
+        <p class="sub">Chronological record of clinical entries, bed assignments, and referrals</p>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Log ID</th><th>User</th><th>Action Type</th><th>Target Record</th><th>Timestamp</th></tr></thead>
+          <tbody>
+            ${db.auditLog.map(l => `
+              <tr>
+                <td class="mono">${esc(l.id)}</td>
+                <td><strong>${esc(l.user)}</strong></td>
+                <td><span class="tag">${esc(l.action)}</span></td>
+                <td>${esc(l.target)}</td>
+                <td style="color:var(--muted)">${esc(l.time)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderFacilitiesView(el) {
+  el.innerHTML = `
+    <div class="page-head">
+      <div>
+        <h1>Receiving Hospitals & Clinics</h1>
+        <p class="sub">Registered tertiary hospitals, district headquarters, and basic health units</p>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Facility Name</th><th>Tier</th><th>District</th><th>Sector</th><th>Helpline</th></tr></thead>
+          <tbody>
+            ${db.facilities.map(f => `
+              <tr>
+                <td class="mono">${f.id}</td>
+                <td><strong>${esc(f.name)}</strong></td>
+                <td>${esc(f.tier)}</td>
+                <td>${esc(f.district)} (${esc(f.province)})</td>
+                <td><span class="tag green">${esc(f.sector)}</span></td>
+                <td class="mono">${esc(f.helpline)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderTraineeRotationView(el) {
+  const me = db.trainees[0];
+  el.innerHTML = `
+    <div class="page-head">
+      <div>
+        <h1>My Clinical Rotation</h1>
+        <p class="sub">Active departmental posting, supervisor assignment, and attendance standing</p>
+      </div>
+      <div class="toolbar">
+        <button class="btn secondary" onclick="go('Teaching Rounds')">View Teaching Rounds</button>
+        <button class="btn teal" onclick="go('Patient Case Log')">Open Case Log</button>
+      </div>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-label">Current Rotation</div>
+        <div class="metric" style="font-size:20px;">${esc(me.rotation)}</div>
+        <div class="card-foot">${esc(me.period)}</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Assigned Supervisor</div>
+        <div class="metric" style="font-size:20px;">${esc(me.supervisor)}</div>
+        <div class="card-foot">${esc(me.hospital)}</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Ward Attendance</div>
+        <div class="metric" style="color:var(--teal);">${esc(me.attendance)}</div>
+        <div class="card-foot">Minimum 85% required</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Current Evaluation</div>
+        <div class="metric">${esc(me.grade)}</div>
+        <div class="card-foot">Mid-rotation clinical assessment</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>University-Affiliated Trainee Cohort</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Registration No</th><th>Trainee Name</th><th>Category</th><th>University</th><th>Hospital</th><th>Rotation</th><th>Supervisor</th><th>Attendance</th><th>Grade</th></tr></thead>
+          <tbody>
+            ${db.trainees.map(t => `
+              <tr>
+                <td class="mono">${esc(t.regNo)}</td>
+                <td><strong>${esc(t.name)}</strong></td>
+                <td>${esc(t.category)}</td>
+                <td>${esc(t.university)}</td>
+                <td>${esc(t.hospital)}</td>
+                <td>${esc(t.rotation)}</td>
+                <td>${esc(t.supervisor)}</td>
+                <td>${esc(t.attendance)}</td>
+                <td><span class="tag green">${esc(t.grade)}</span></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderTeachingRoundsView(el) {
+  el.innerHTML = `
+    <div class="page-head">
+      <div>
+        <h1>Teaching Rounds & Academic Sessions</h1>
+        <p class="sub">Bedside ward rounds, grand rounds, and clinical conferences logged under supervision</p>
+      </div>
+      <button class="btn teal" onclick="openTraineeLogModal()">+ Log Teaching Round</button>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Logged Teaching Sessions (${db.teachingRounds.length})</h2>
+        <div class="toolbar">
+          <input id="searchBox" placeholder="Search topic, department, or supervisor..." oninput="filterTable()" />
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="dataTable">
+          <thead><tr><th>Session ID</th><th>Date</th><th>Session Type</th><th>Department</th><th>Case / Academic Topic</th><th>Supervisor</th><th>Duration</th><th>Status</th></tr></thead>
+          <tbody>
+            ${db.teachingRounds.map(tr => `
+              <tr>
+                <td class="mono">${esc(tr.id)}</td>
+                <td class="mono">${esc(tr.date)}</td>
+                <td><span class="tag">${esc(tr.type)}</span></td>
+                <td>${esc(tr.department)}</td>
+                <td><strong>${esc(tr.topic)}</strong></td>
+                <td>${esc(tr.supervisor)}</td>
+                <td class="mono">${esc(tr.duration)}</td>
+                <td><span class="tag ${tr.status === 'Completed' ? 'green' : 'amber'}">${esc(tr.status)}</span></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderTraineeCaseLogView(el) {
+  el.innerHTML = `
+    <div class="page-head">
+      <div>
+        <h1>Patient Case Log</h1>
+        <p class="sub">Supervised clinical encounters, WHO ICD-11 diagnoses, and procedures performed</p>
+      </div>
+      <button class="btn teal" onclick="openTraineeCaseModal()">+ Log Patient Case</button>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Clinical Case Portfolio (${db.traineeCaseLogs.length})</h2>
+        <div class="toolbar">
+          <input id="searchBox" placeholder="Search patient, ICD-11, or procedure..." oninput="filterTable()" />
+          <button class="btn secondary" onclick="exportTableCSV('dataTable', 'trainee-case-log.csv')">Export CSV</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="dataTable">
+          <thead><tr><th>Case ID</th><th>Date</th><th>Patient</th><th>ICD-11 Diagnosis</th><th>Procedure / Clinical Role</th><th>Supervising Consultant</th><th>Verification</th></tr></thead>
+          <tbody>
+            ${db.traineeCaseLogs.map(cl => `
+              <tr>
+                <td class="mono">${esc(cl.id)}</td>
+                <td class="mono">${esc(cl.date)}</td>
+                <td><strong>${esc(cl.patient)}</strong></td>
+                <td>${esc(cl.icd11)}</td>
+                <td>${esc(cl.procedure)}</td>
+                <td>${esc(cl.supervisor)}</td>
+                <td><span class="tag ${cl.status === 'Verified' ? 'green' : 'amber'}">${esc(cl.status)}</span></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+// ============================================================================
+// 5. 52-TABLE RELATIONAL SCHEMA EXPLORER
+// ============================================================================
+function renderSchemaExplorer(el) {
+  const allTables = [];
+  let idx = 1;
+  SCHEMA_MODULES.forEach(m => {
+    m.tables.forEach(tName => {
+      allTables.push({ num: idx++, mod: m.mod, name: tName });
+    });
+  });
+
+  const filtered = allTables.filter(t => selectedSchemaMod === 'ALL' || t.mod === selectedSchemaMod);
+  if (!filtered.some(t => t.name === selectedSchemaTable) && filtered.length) {
+    selectedSchemaTable = filtered[0].name;
+  }
+
+  el.innerHTML = `
+    <div class="page-head">
+      <div>
+        <h1>52-Table Relational Architecture (3NF)</h1>
+        <p class="sub">All 52 normalized tables organized across 11 functional healthcare modules</p>
+      </div>
+      <div class="toolbar">
+        <select onchange="selectedSchemaMod=this.value;render()">
+          <option value="ALL" ${selectedSchemaMod === 'ALL' ? 'selected' : ''}>All 11 Modules (52 Tables)</option>
+          ${SCHEMA_MODULES.map(m => `<option value="${esc(m.mod)}" ${selectedSchemaMod === m.mod ? 'selected' : ''}>${esc(m.mod)}</option>`).join('')}
+        </select>
+      </div>
+    </div>
+
+    <div class="explorer-grid">
+      <div class="table-list">
+        ${filtered.map(t => `
+          <button class="${t.name === selectedSchemaTable ? 'active' : ''}" onclick="selectedSchemaTable='${t.name}';render()">
+            <span class="mono">${t.num}. ${t.name}</span>
+          </button>
+        `).join('')}
+      </div>
+
+      <div class="panel" style="margin:0;">
+        <div class="panel-head">
+          <div>
+            <h2 class="mono">${esc(selectedSchemaTable)}</h2>
+            <p class="sub">Live SQL Server metadata and up to 100 stored records</p>
+          </div>
+          <span class="tag green">SQL-backed</span>
+        </div>
+        ${renderSchemaSamplePreview(selectedSchemaTable)}
+      </div>
+    </div>
+  `;
+}
+
+function filterTable() {
+  const q = ($('searchBox')?.value || '').toLowerCase();
+  document.querySelectorAll('#dataTable tbody tr').forEach(tr => {
+    tr.style.display = tr.innerText.toLowerCase().includes(q) ? '' : 'none';
+  });
+}
+
+function closeModal() {
+  $('modal').classList.remove('open');
+}
+
+function viewPatientDetails(idx) {
+  const p = db.patients[idx];
+  if (!p) return;
+  $('modalTitle').textContent = `Patient Record · ${p.mrNo}`;
+  $('modalBody').innerHTML = `
+    <div class="detail-grid">
+      <div class="detail-key">Full Name</div><div class="detail-val"><strong>${esc(maskSensitive ? p.name.slice(0,2)+'***' : p.name)}</strong></div>
+      <div class="detail-key">CNIC</div><div class="detail-val mono">${esc(maskSensitive ? '*****-*******-*' : p.cnic)}</div>
+      <div class="detail-key">Age / Gender</div><div class="detail-val">${p.age} yrs · ${esc(p.gender)}</div>
+      <div class="detail-key">Blood Group</div><div class="detail-val"><span class="tag red">${esc(p.bloodGroup)}</span></div>
+      <div class="detail-key">District</div><div class="detail-val">${esc(p.district)}</div>
+      <div class="detail-key">Allergies</div><div class="detail-val">${esc(p.allergies)}</div>
+      <div class="detail-key">Sehat Card</div><div class="detail-val mono">${esc(p.sehatCard)} (PKR ${p.cardBalance.toLocaleString()})</div>
+    </div>
+  `;
+  $('modal').classList.add('open');
+}
+
+function openAdmitModal() {
+  $('modalTitle').textContent = 'Admit Patient to Ward Bed';
+  $('modalBody').innerHTML = `
+    <form onsubmit="submitAdmission(event)">
+      <div class="form-grid">
+        <div class="field">
+          <label>Patient</label>
+          <select id="fPat">${db.patients.map(p => `<option value="${p.id}">${esc(p.name)} (${esc(p.mrNo)})</option>`).join('')}</select>
+        </div>
+        <div class="field">
+          <label>Target Ward Bed</label>
+          <select id="fBed">${db.beds.filter(b => b.status === 'Available' && (currentRole === 'System Admin' || b.facilityId === db.currentUser.facility_id)).map(b => `<option value="${b.id}">${esc(b.bedNo)} · ${esc(b.facility)} (${esc(b.status)})</option>`).join('')}</select>
+        </div>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn secondary" onclick="closeModal()">Cancel</button>
+        <button type="submit" class="btn teal">Confirm Admission</button>
+      </div>
+    </form>
+  `;
+  $('modal').classList.add('open');
+}
+
+function openPatientModal() {
+  $('modalTitle').textContent = 'Register New Patient';
+  $('modalBody').innerHTML = `
+    <form onsubmit="submitNewPatient(event)">
+      <div class="form-grid">
+        <div class="field"><label>Full Name</label><input id="pName" required placeholder="e.g., Hassan Raza" /></div>
+        <div class="field"><label>CNIC</label><input id="pCnic" required placeholder="61101-0000000-0" /></div>
+        <div class="field"><label>Age</label><input id="pAge" type="number" min="0" max="130" required value="32" /></div>
+        <div class="field"><label>Gender</label><select id="pGender"><option>Male</option><option>Female</option><option>Other</option></select></div>
+        <div class="field"><label>Phone</label><input id="pPhone" required maxlength="30" placeholder="0300-0000000" /></div>
+        <div class="field"><label>Blood Group</label><select id="pBlood"><option>O+</option><option>A+</option><option>B+</option><option>AB+</option><option>O-</option><option>B-</option><option>A-</option><option>AB-</option></select></div>
+        <div class="field"><label>District</label><select id="pDist"><option>Islamabad</option><option>Rawalpindi</option><option>Lahore</option><option>Peshawar</option></select></div>
+        <div class="field"><label>Known Allergies</label><input id="pAllergy" value="None" /></div>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn secondary" onclick="closeModal()">Cancel</button>
+        <button type="submit" class="btn">Save Patient</button>
+      </div>
+    </form>
+  `;
+  $('modal').classList.add('open');
+}
+
+function openStaffModal() {
+  $('modalTitle').textContent = 'Add Healthcare Staff';
+  $('modalBody').innerHTML = `
+    <form onsubmit="submitNewStaff(event)">
+      <div class="form-grid">
+        <div class="field"><label>Full Name</label><input id="sName" required placeholder="e.g., Dr. Zainab Ali" /></div>
+        <div class="field"><label>Role</label><select id="sRole"><option>Doctor</option><option>Nurse</option><option>Lab Technician</option><option>Paramedic / EMS</option></select></div>
+        <div class="field"><label>Specialty / Department</label><input id="sSpec" required placeholder="e.g., Pediatrics" /></div>
+        <div class="field"><label>Hospital</label><select id="sFac">${db.facilities.map(f => `<option>${esc(f.name)}</option>`).join('')}</select></div>
+        <div class="field full"><label>License / Council Reg No</label><input id="sLic" required placeholder="PMDC-99102-P" /></div>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn secondary" onclick="closeModal()">Cancel</button>
+        <button type="submit" class="btn">Add Staff</button>
+      </div>
+    </form>
+  `;
+  $('modal').classList.add('open');
+}
+
+function openConsultationModal() {
+  $('modalTitle').textContent = 'Record Clinical Consultation';
+  $('modalBody').innerHTML = `
+    <form onsubmit="submitConsultation(event)">
+      <div class="form-grid">
+        <div class="field"><label>Patient</label><select id="cPat">${db.patients.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select></div>
+        <div class="field"><label>ICD-11 Diagnosis</label><select id="cIcd">${db.diseases.map(d => `<option value="${esc(d.code)}">${esc(d.code)} / ${esc(d.name)}</option>`).join('')}</select></div>
+        <div class="field"><label>Blood Pressure</label><input id="cBp" value="118/78" required /></div>
+        <div class="field"><label>Severity</label><select id="cSev"><option>Moderate</option><option>Severe</option><option>Critical</option><option>Mild</option></select></div>
+        <div class="field"><label>Temperature (F)</label><input id="cTemp" type="number" min="80" max="115" step="0.1" value="98.6" required /></div>
+        <div class="field full"><label>Clinical Notes</label><textarea id="cNotes" required placeholder="Enter symptoms, findings, and treatment plan..."></textarea></div>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn secondary" onclick="closeModal()">Cancel</button>
+        <button type="submit" class="btn teal">Save Consultation</button>
+      </div>
+    </form>
+  `;
+  $('modal').classList.add('open');
+}
+
+function openLabEntryModal(idx) {
+  const ord = db.labOrders[idx];
+  if (!ord) return;
+  $('modalTitle').textContent = `Verify & Publish Result · ${ord.id}`;
+  $('modalBody').innerHTML = `
+    <form onsubmit="submitLabEntry(event, ${idx})">
+      <div class="form-grid">
+        <div class="field"><label>Patient</label><input value="${esc(ord.patient)}" disabled /></div>
+        <div class="field"><label>Assay</label><input value="${esc(ord.test)}" disabled /></div>
+        <div class="field"><label>Reference Range</label><input value="${esc(ord.referenceRange)}" disabled /></div>
+        <div class="field"><label>Interpretation Flag</label><select id="lFlag"><option>Reactive / Positive</option><option>Non-Reactive / Normal</option><option>Elevated / Abnormal</option></select></div>
+        <div class="field full"><label>Measured Quantitative / Qualitative Value</label><input id="lVal" required placeholder="e.g., 2.4 Index (Positive) or LDL: 112 mg/dL · HbA1c: 5.9%" /></div>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn secondary" onclick="closeModal()">Cancel</button>
+        <button type="submit" class="btn teal">Verify & Release Report</button>
+      </div>
+    </form>
+  `;
+  $('modal').classList.add('open');
+}
+
+function openTraineeLogModal() {
+  $('modalTitle').textContent = 'Log Teaching Round Session';
+  $('modalBody').innerHTML = `
+    <form onsubmit="submitTeachingRound(event)">
+      <div class="form-grid">
+        <div class="field"><label>Session Type</label><select id="trType"><option>Bedside Ward Round</option><option>Grand Round</option><option>Surgery Observation</option></select></div>
+        <div class="field"><label>Department</label><select id="trDept">${[...new Set(db.teachingRounds.map(t => t.department).concat(db.trainees.map(t => t.rotation)))].map(d => `<option>${esc(d)}</option>`).join('')}</select></div>
+        <div class="field"><label>Supervising Consultant</label><select id="trSup">${db.staff.filter(s => s.role === 'Doctor' && s.facilityId === db.currentUser.facility_id).map(d => `<option value="${d.id}">${esc(d.name)}</option>`).join('')}</select></div>
+        <div class="field"><label>Duration</label><select id="trDur"><option>1.5 hrs</option><option>2.0 hrs</option><option>3.0 hrs</option></select></div>
+        <div class="field full"><label>Case Topic</label><input id="trTopic" required value="Dengue Hemorrhagic Fever Fluid & Platelet Management" /></div>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn secondary" onclick="closeModal()">Cancel</button>
+        <button type="submit" class="btn teal">Save Session</button>
+      </div>
+    </form>
+  `;
+  $('modal').classList.add('open');
+}
+
+function openTraineeCaseModal() {
+  $('modalTitle').textContent = 'Log Patient Case Encounter';
+  $('modalBody').innerHTML = `
+    <form onsubmit="submitTraineeCase(event)">
+      <div class="form-grid">
+        <div class="field"><label>Patient</label><select id="clPat">${db.patients.map(p => `<option value="${p.id}">${esc(p.name)} (${esc(p.mrNo)})</option>`).join('')}</select></div>
+        <div class="field"><label>ICD-11 Diagnosis</label><select id="clIcd">${db.diseases.map(d => `<option value="${esc(d.code)}">${esc(d.code)} / ${esc(d.name)}</option>`).join('')}</select></div>
+        <div class="field full"><label>Supervising Consultant</label><select id="clSup">${db.staff.filter(s => s.role === 'Doctor' && s.facilityId === db.currentUser.facility_id).map(d => `<option value="${d.id}">${esc(d.name)}</option>`).join('')}</select></div>
+        <div class="field full"><label>Procedure / Clinical Role</label><input id="clProc" required placeholder="e.g., Clinical History, IV Cannulation & Fluid Balance Charting" /></div>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn secondary" onclick="closeModal()">Cancel</button>
+        <button type="submit" class="btn teal">Save Case Log</button>
+      </div>
+    </form>
+  `;
+  $('modal').classList.add('open');
+}
+
+function openQuickSwitch() {
+  $('modalTitle').textContent = 'Switch Active Portal Role';
+  $('modalBody').innerHTML = `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      ${Object.keys(ROLES).map(r => `
+        <button class="btn ${r === currentRole ? '' : 'secondary'}" style="text-align:left;padding:12px;" onclick="switchRole('${esc(r)}');closeModal();">
+          <div style="font-weight:700;">${esc(r)}</div>
+          <div style="font-size:11.5px;opacity:0.85;">${esc(ROLES[r].user)}</div>
+        </button>
+      `).join('')}
+    </div>
+  `;
+  $('modal').classList.add('open');
+}
+
+// The API client initializes after all view definitions load.
+</script>
+<script src="/app.js"></script>
+</body>
+</html>
