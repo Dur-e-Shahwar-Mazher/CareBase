@@ -30,4 +30,4 @@ CareBase follows a three-tier architecture:
 ## Project Objective
 The main objective of CareBase is to demonstrate how database management concepts can be applied to a healthcare environment by providing organized data storage, relationships between entities, and efficient management of hospital operations.
 
-**Note:** This project is an academic prototype developed for a DBMS course.
+
